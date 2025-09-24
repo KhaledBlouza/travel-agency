@@ -1,0 +1,1087 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Travel Agency API - Complete",
+  "dateExported": "2025-09-16T12:00:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "auth",
+      "name": "🔐 Authentication",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "search",
+      "name": "🔍 Search & Discovery",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "reservations",
+      "name": "📅 Reservations & Bookings",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "favorites",
+      "name": "❤️ Favorites",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "complaints",
+      "name": "📞 Complaints & Support",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "admin",
+      "name": "👑 Admin Management",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "supplier",
+      "name": "🏢 Supplier Operations",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    },
+    {
+      "_id": "inventory",
+      "name": "📦 Inventory Management",
+      "containerId": "",
+      "created": "2025-09-16T12:00:00.000Z"
+    }
+  ],
+  "requests": [
+    {
+      "_id": "health-check",
+      "colId": "travel-agency",
+      "containerId": "",
+      "name": "🏥 Health Check",
+      "url": "{{baseUrl}}/health",
+      "method": "GET",
+      "headers": [],
+      "tests": [
+        "pm.test('API is healthy', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.status).to.eql('ok');\n});"
+      ]
+    },
+    {
+      "_id": "register-client",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Register Client",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"newclient@test.com\",\n  \"password\": \"ClientTest123!\",\n  \"role\": \"client\",\n  \"profile\": {\n    \"firstName\": \"Nouveau\",\n    \"lastName\": \"Client\"\n  }\n}"
+      },
+      "tests": [
+        "pm.test('Client registered successfully', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.user).to.have.property('email');\n    pm.expect(jsonData.user.role).to.eql('client');\n});"
+      ]
+    },
+    {
+      "_id": "register-supplier-hotel",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Register Supplier Hotel",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"newhotel@test.com\",\n  \"password\": \"HotelTest123!\",\n  \"role\": \"supplier_hotel\",\n  \"profile\": {\n    \"companyName\": \"Nouvel Hôtel\",\n    \"contactPerson\": \"Manager\"\n  }\n}"
+      },
+      "tests": [
+        "pm.test('Hotel supplier registered', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.user.role).to.eql('supplier_hotel');\n    pm.expect(jsonData.user.status).to.eql('pending');\n});"
+      ]
+    },
+    {
+      "_id": "register-supplier-rental",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Register Supplier Rental",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"newrental@test.com\",\n  \"password\": \"RentalTest123!\",\n  \"role\": \"supplier_rental\",\n  \"profile\": {\n    \"companyName\": \"Nouvelle Location\",\n    \"contactPerson\": \"Manager\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "register-supplier-airline",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Register Supplier Airline",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"newairline@test.com\",\n  \"password\": \"AirlineTest123!\",\n  \"role\": \"supplier_airline\",\n  \"profile\": {\n    \"companyName\": \"Nouvelle Compagnie\",\n    \"contactPerson\": \"Manager\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "login-admin",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Login Admin",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@travelagency.local\",\n  \"password\": \"AdminTest123!\"\n}"
+      },
+      "tests": [
+        "pm.test('Admin login successful', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('accessToken');\n    pm.environment.set('adminToken', jsonData.accessToken);\n    pm.environment.set('accessToken', jsonData.accessToken);\n});"
+      ]
+    },
+    {
+      "_id": "login-client",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Login Client",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"client@test.local\",\n  \"password\": \"ClientTest123!\"\n}"
+      },
+      "tests": [
+        "pm.test('Client login successful', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.environment.set('clientToken', jsonData.accessToken);\n    pm.environment.set('accessToken', jsonData.accessToken);\n});"
+      ]
+    },
+    {
+      "_id": "login-agent",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Login Agent",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"agent@travelagency.local\",\n  \"password\": \"AgentTest123!\"\n}"
+      },
+      "tests": [
+        "pm.test('Agent login successful', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.environment.set('agentToken', jsonData.accessToken);\n});"
+      ]
+    },
+    {
+      "_id": "login-hotel-supplier",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Login Hotel Supplier",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"hotel@grandhotel.local\",\n  \"password\": \"HotelTest123!\"\n}"
+      },
+      "tests": [
+        "pm.test('Hotel supplier login successful', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.environment.set('hotelSupplierToken', jsonData.accessToken);\n});"
+      ]
+    },
+    {
+      "_id": "get-profile",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Get Profile",
+      "url": "{{baseUrl}}/auth/profile",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{accessToken}}"}
+      ],
+      "tests": [
+        "pm.test('Profile retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.user).to.have.property('email');\n});"
+      ]
+    },
+    {
+      "_id": "update-profile",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Update Profile",
+      "url": "{{baseUrl}}/auth/profile",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{accessToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"profile\": {\n    \"firstName\": \"Updated\",\n    \"lastName\": \"Name\",\n    \"phone\": \"+21612345678\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "refresh-token",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Refresh Token",
+      "url": "{{baseUrl}}/auth/refresh",
+      "method": "POST",
+      "headers": [],
+      "tests": [
+        "pm.test('Token refreshed', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('accessToken');\n    pm.environment.set('accessToken', jsonData.accessToken);\n});"
+      ]
+    },
+    {
+      "_id": "logout",
+      "colId": "travel-agency",
+      "containerId": "auth",
+      "name": "Logout",
+      "url": "{{baseUrl}}/auth/logout",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{accessToken}}"}
+      ],
+      "tests": [
+        "pm.test('Logout successful', function () {\n    pm.response.to.have.status(200);\n});"
+      ]
+    },
+    {
+      "_id": "search-hotels",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Hotels",
+      "url": "{{baseUrl}}/search/hotels?destination=Tunis&checkin=2025-10-15&checkout=2025-10-18&guests=2",
+      "method": "GET",
+      "headers": [],
+      "tests": [
+        "pm.test('Hotels found', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('hotels');\n    if (jsonData.hotels.length > 0) {\n        pm.environment.set('hotelId', jsonData.hotels[0].id || jsonData.hotels[0]._id);\n        if (jsonData.hotels[0].roomTypes && jsonData.hotels[0].roomTypes.length > 0) {\n            pm.environment.set('roomTypeId', jsonData.hotels[0].roomTypes[0]._id);\n        }\n    }\n});"
+      ]
+    },
+    {
+      "_id": "search-hotels-filtered",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Hotels with Filters",
+      "url": "{{baseUrl}}/search/hotels?destination=Tunis&checkin=2025-10-15&checkout=2025-10-18&guests=2&stars=4&minPrice=80&maxPrice=200&amenities=WiFi,Piscine",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "search-cars",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Cars",
+      "url": "{{baseUrl}}/search/cars?pickup=Tunis&pickupDate=2025-10-15&dropoffDate=2025-10-18",
+      "method": "GET",
+      "headers": [],
+      "tests": [
+        "pm.test('Cars found', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('rentals');\n    if (jsonData.rentals.length > 0) {\n        pm.environment.set('carRentalId', jsonData.rentals[0].id || jsonData.rentals[0]._id);\n        if (jsonData.rentals[0].carTypes && jsonData.rentals[0].carTypes.length > 0) {\n            pm.environment.set('carTypeId', jsonData.rentals[0].carTypes[0]._id);\n        }\n    }\n});"
+      ]
+    },
+    {
+      "_id": "search-cars-filtered",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Cars with Filters",
+      "url": "{{baseUrl}}/search/cars?pickup=Tunis&pickupDate=2025-10-15&dropoffDate=2025-10-18&category=Economy&transmission=Automatic&fuel=Petrol",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "search-flights",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Flights",
+      "url": "{{baseUrl}}/search/flights?from=TUN&to=CDG&departure=2025-10-15&passengers=1&classCode=Y",
+      "method": "GET",
+      "headers": [],
+      "tests": [
+        "pm.test('Flights found', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('flights');\n    if (jsonData.flights.length > 0) {\n        pm.environment.set('flightId', jsonData.flights[0].id);\n        pm.environment.set('airlineId', jsonData.flights[0].airline.id);\n    }\n});"
+      ]
+    },
+    {
+      "_id": "search-flights-return",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Round Trip Flights",
+      "url": "{{baseUrl}}/search/flights?from=TUN&to=CDG&departure=2025-10-15&returnDate=2025-10-18&passengers=2&classCode=J",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "search-packages",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Packages",
+      "url": "{{baseUrl}}/search/packages?destination=Paris",
+      "method": "GET",
+      "headers": [],
+      "tests": [
+        "pm.test('Packages found', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('packages');\n    if (jsonData.packages.length > 0) {\n        pm.environment.set('packageId', jsonData.packages[0].id || jsonData.packages[0]._id);\n    }\n});"
+      ]
+    },
+    {
+      "_id": "search-packages-filtered",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Search Packages with Dates",
+      "url": "{{baseUrl}}/search/packages?destination=Paris&startDate=2025-10-15&endDate=2025-10-18&type=hotel",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "hotel-details",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Get Hotel Details",
+      "url": "{{baseUrl}}/hotels/{{hotelId}}",
+      "method": "GET",
+      "headers": [],
+      "tests": [
+        "pm.test('Hotel details retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.hotel).to.have.property('name');\n});"
+      ]
+    },
+    {
+      "_id": "car-details",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Get Car Rental Details",
+      "url": "{{baseUrl}}/cars/{{carRentalId}}",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "flight-details",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Get Flight Details",
+      "url": "{{baseUrl}}/flights/{{airlineId}}",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "package-details",
+      "colId": "travel-agency",
+      "containerId": "search",
+      "name": "Get Package Details",
+      "url": "{{baseUrl}}/packages/{{packageId}}",
+      "method": "GET",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "create-hold-hotel",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Create Hotel Hold",
+      "url": "{{baseUrl}}/reservations/hold",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"productType\": \"hotel\",\n  \"productId\": \"{{hotelId}}\",\n  \"itemId\": \"{{roomTypeId}}\",\n  \"dates\": {\n    \"start\": \"2025-10-15\",\n    \"end\": \"2025-10-18\"\n  },\n  \"details\": {\n    \"guests\": 2\n  }\n}"
+      },
+      "tests": [
+        "pm.test('Hotel hold created', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('holdKey');\n    pm.expect(jsonData).to.have.property('pricing');\n    pm.environment.set('holdKey', jsonData.holdKey);\n    pm.environment.set('holdPricing', JSON.stringify(jsonData.pricing));\n});"
+      ]
+    },
+    {
+      "_id": "create-hold-car",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Create Car Hold",
+      "url": "{{baseUrl}}/reservations/hold",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"productType\": \"car\",\n  \"productId\": \"{{carRentalId}}\",\n  \"itemId\": \"{{carTypeId}}\",\n  \"dates\": {\n    \"start\": \"2025-10-15\",\n    \"end\": \"2025-10-18\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "create-hold-flight",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Create Flight Hold",
+      "url": "{{baseUrl}}/reservations/hold",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"productType\": \"flight\",\n  \"productId\": \"{{airlineId}}\",\n  \"itemId\": \"{{flightId}}\",\n  \"dates\": {\n    \"start\": \"2025-10-15\",\n    \"end\": \"2025-10-15\"\n  },\n  \"details\": {\n    \"passengers\": 1,\n    \"classCode\": \"Y\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "create-reservation",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Create Reservation from Hold",
+      "url": "{{baseUrl}}/reservations",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"holdKey\": \"{{holdKey}}\",\n  \"travelers\": [\n    {\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"email\": \"john@test.com\",\n      \"phone\": \"+21612345678\"\n    }\n  ],\n  \"specialRequests\": \"Chambre non-fumeur avec vue sur mer\",\n  \"contactPhone\": \"+21612345678\"\n}"
+      },
+      "tests": [
+        "pm.test('Reservation created successfully', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.reservation).to.have.property('reservationNumber');\n    pm.expect(jsonData.reservation.status).to.eql('pending_payment');\n    pm.environment.set('reservationId', jsonData.reservation.id || jsonData.reservation._id);\n});"
+      ]
+    },
+    {
+      "_id": "process-payment",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Process Payment",
+      "url": "{{baseUrl}}/payments",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Idempotency-Key", "value": "{{$randomUUID}}"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reservationId\": \"{{reservationId}}\",\n  \"amount\": 276.00,\n  \"currency\": \"TND\",\n  \"method\": \"credit_card\"\n}"
+      },
+      "tests": [
+        "pm.test('Payment processing started', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.payment).to.have.property('transactionId');\n    pm.environment.set('paymentId', jsonData.payment.id);\n});"
+      ]
+    },
+    {
+      "_id": "get-payment-status",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Get Payment Status",
+      "url": "{{baseUrl}}/payments/{{paymentId}}",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "get-reservations-client",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Get My Reservations (Client)",
+      "url": "{{baseUrl}}/reservations",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": [
+        "pm.test('Reservations retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('reservations');\n});"
+      ]
+    },
+    {
+      "_id": "get-reservations-filtered",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Get Reservations Filtered",
+      "url": "{{baseUrl}}/reservations?status=confirmed&productType=hotel&page=1&limit=10",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "get-reservation-details",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Get Reservation Details",
+      "url": "{{baseUrl}}/reservations/{{reservationId}}",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "cancel-reservation",
+      "colId": "travel-agency",
+      "containerId": "reservations",
+      "name": "Cancel Reservation",
+      "url": "{{baseUrl}}/reservations/{{reservationId}}/cancel",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reason\": \"Changement de plans - voyage reporté\"\n}"
+      },
+      "tests": [
+        "pm.test('Reservation cancelled', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.reservation.status).to.eql('cancelled');\n});"
+      ]
+    },
+    {
+      "_id": "get-favorites",
+      "colId": "travel-agency",
+      "containerId": "favorites",
+      "name": "Get My Favorites",
+      "url": "{{baseUrl}}/favorites",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "add-favorite-hotel",
+      "colId": "travel-agency",
+      "containerId": "favorites",
+      "name": "Add Hotel to Favorites",
+      "url": "{{baseUrl}}/favorites",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"productType\": \"hotel\",\n  \"productId\": \"{{hotelId}}\",\n  \"itemId\": \"{{roomTypeId}}\",\n  \"notes\": \"Très bel hôtel avec excellent service\"\n}"
+      },
+      "tests": [
+        "pm.test('Favorite added', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.environment.set('favoriteId', jsonData.favorite._id);\n});"
+      ]
+    },
+    {
+      "_id": "add-favorite-car",
+      "colId": "travel-agency",
+      "containerId": "favorites",
+      "name": "Add Car to Favorites",
+      "url": "{{baseUrl}}/favorites",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"productType\": \"car\",\n  \"productId\": \"{{carRentalId}}\",\n  \"itemId\": \"{{carTypeId}}\",\n  \"notes\": \"Très bon rapport qualité-prix\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "add-favorite-package",
+      "colId": "travel-agency",
+      "containerId": "favorites",
+      "name": "Add Package to Favorites",
+      "url": "{{baseUrl}}/favorites",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"productType\": \"package\",\n  \"productId\": \"{{packageId}}\",\n  \"notes\": \"Excellent package pour un weekend\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "remove-favorite",
+      "colId": "travel-agency",
+      "containerId": "favorites",
+      "name": "Remove from Favorites",
+      "url": "{{baseUrl}}/favorites/{{favoriteId}}",
+      "method": "DELETE",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": [
+        "pm.test('Favorite removed', function () {\n    pm.response.to.have.status(200);\n});"
+      ]
+    },
+    {
+      "_id": "create-complaint",
+      "colId": "travel-agency",
+      "containerId": "complaints",
+      "name": "Create Complaint (Client)",
+      "url": "{{baseUrl}}/complaints",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reservationId\": \"{{reservationId}}\",\n  \"category\": \"service_quality\",\n  \"subject\": \"Problème avec la chambre d'hôtel\",\n  \"description\": \"La chambre réservée ne correspondait pas à la description. Pas de vue sur mer comme promis et la climatisation ne fonctionnait pas correctement. De plus, le service de chambre était très lent.\",\n  \"priority\": \"high\"\n}"
+      },
+      "tests": [
+        "pm.test('Complaint created', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.complaint).to.have.property('subject');\n    pm.environment.set('complaintId', jsonData.complaint._id);\n});"
+      ]
+    },
+    {
+      "_id": "get-complaints-client",
+      "colId": "travel-agency",
+      "containerId": "complaints",
+      "name": "Get My Complaints (Client)",
+      "url": "{{baseUrl}}/complaints",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{clientToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "get-complaints-agent",
+      "colId": "travel-agency",
+      "containerId": "complaints",
+      "name": "Get All Complaints (Agent)",
+      "url": "{{baseUrl}}/complaints?status=open&priority=high",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{agentToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "get-complaint-details",
+      "colId": "travel-agency",
+      "containerId": "complaints",
+      "name": "Get Complaint Details",
+      "url": "{{baseUrl}}/complaints/{{complaintId}}",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{agentToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "update-complaint-agent",
+      "colId": "travel-agency",
+      "containerId": "complaints",
+      "name": "Update Complaint (Agent)",
+      "url": "{{baseUrl}}/complaints/{{complaintId}}",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{agentToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"in_progress\",\n  \"assignedAgent\": \"{{agentId}}\",\n  \"message\": {\n    \"content\": \"Nous avons pris en compte votre réclamation et contactons l'hôtel pour résoudre ces problèmes. Nous vous tiendrons informé des mesures prises.\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "resolve-complaint",
+      "colId": "travel-agency",
+      "containerId": "complaints",
+      "name": "Resolve Complaint",
+      "url": "{{baseUrl}}/complaints/{{complaintId}}",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{agentToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"resolution\": {\n    \"resolution\": \"Problème résolu avec l'hôtel. Client relogé dans une chambre supérieure avec vue sur mer. Geste commercial effectué.\",\n    \"compensation\": {\n      \"type\": \"partial_refund\",\n      \"amount\": 50\n    }\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "admin-get-users",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Get All Users",
+      "url": "{{baseUrl}}/admin/users?page=1&limit=20",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": [
+        "pm.test('Users retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('users');\n    if (jsonData.users.length > 0) {\n        // Find a pending supplier\n        var pendingSupplier = jsonData.users.find(u => u.status === 'pending' && u.role.startsWith('supplier_'));\n        if (pendingSupplier) {\n            pm.environment.set('pendingUserId', pendingSupplier._id);\n        }\n    }\n});"
+      ]
+    },
+    {
+      "_id": "admin-search-users",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Search Users",
+      "url": "{{baseUrl}}/admin/users?role=supplier_hotel&status=pending&search=hotel",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "admin-approve-user",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Approve User",
+      "url": "{{baseUrl}}/admin/users/{{pendingUserId}}/approve",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": [
+        "pm.test('User approved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.user.status).to.eql('active');\n});"
+      ]
+    },
+    {
+      "_id": "admin-suspend-user",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Suspend User",
+      "url": "{{baseUrl}}/admin/users/{{userId}}/suspend",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reason\": \"Violation des conditions d'utilisation - spam récurrent\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "admin-get-reports",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Get Dashboard Reports",
+      "url": "{{baseUrl}}/admin/reports",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": [
+        "pm.test('Reports generated', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.report).to.have.property('overview');\n});"
+      ]
+    },
+    {
+      "_id": "admin-get-reports-filtered",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Get Reports with Date Filter",
+      "url": "{{baseUrl}}/admin/reports?startDate=2025-09-01&endDate=2025-09-30",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "admin-get-audit-logs",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Get Audit Logs",
+      "url": "{{baseUrl}}/admin/audit-logs?page=1&limit=50",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": [
+        "pm.test('Audit logs retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('logs');\n});"
+      ]
+    },
+    {
+      "_id": "admin-get-audit-logs-filtered",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Get Audit Logs Filtered",
+      "url": "{{baseUrl}}/admin/audit-logs?action=CREATE&resource=User&startDate=2025-09-01",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "admin-get-packages",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Get All Packages",
+      "url": "{{baseUrl}}/packages",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "admin-create-package",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Create Package",
+      "url": "{{baseUrl}}/packages",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Weekend Rome Découverte\",\n  \"description\": \"Vol + Hôtel 2 nuits dans la ville éternelle\",\n  \"destination\": \"Rome\",\n  \"products\": [\n    {\n      \"type\": \"flight\",\n      \"productId\": \"{{airlineId}}\",\n      \"itemId\": \"{{flightId}}\",\n      \"classCode\": \"Y\"\n    },\n    {\n      \"type\": \"hotel\",\n      \"productId\": \"{{hotelId}}\",\n      \"itemId\": \"{{roomTypeId}}\",\n      \"nights\": 2\n    }\n  ],\n  \"pricing\": {\n    \"basePrice\": 450.00,\n    \"discount\": 12,\n    \"finalPrice\": 396.00,\n    \"currency\": \"TND\"\n  },\n  \"validFrom\": \"2025-09-16\",\n  \"validUntil\": \"2025-12-31\",\n  \"maxCapacity\": 40\n}"
+      },
+      "tests": [
+        "pm.test('Package created', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.environment.set('newPackageId', jsonData.package._id);\n});"
+      ]
+    },
+    {
+      "_id": "admin-update-package",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Update Package",
+      "url": "{{baseUrl}}/packages/{{newPackageId}}",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"description\": \"Vol + Hôtel 2 nuits dans la ville éternelle - OFFRE LIMITÉE\",\n  \"pricing\": {\n    \"basePrice\": 450.00,\n    \"discount\": 15,\n    \"finalPrice\": 382.50,\n    \"currency\": \"TND\"\n  }\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "admin-delete-package",
+      "colId": "travel-agency",
+      "containerId": "admin",
+      "name": "Delete Package",
+      "url": "{{baseUrl}}/packages/{{newPackageId}}",
+      "method": "DELETE",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "supplier-get-listings",
+      "colId": "travel-agency",
+      "containerId": "supplier",
+      "name": "Get My Listings",
+      "url": "{{baseUrl}}/supplier/listings",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"}
+      ],
+      "tests": [
+        "pm.test('Supplier listings retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('listings');\n});"
+      ]
+    },
+    {
+      "_id": "supplier-create-hotel",
+      "colId": "travel-agency",
+      "containerId": "supplier",
+      "name": "Create Hotel Listing",
+      "url": "{{baseUrl}}/supplier/listings",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Hôtel Marina Bay Sousse\",\n  \"description\": \"Hôtel moderne en bord de mer avec toutes les commodités pour un séjour parfait\",\n  \"address\": {\n    \"street\": \"Avenue Habib Bourguiba\",\n    \"city\": \"Sousse\",\n    \"country\": \"Tunisia\",\n    \"coordinates\": {\n      \"lat\": 35.8256,\n      \"lng\": 10.6411\n    }\n  },\n  \"stars\": 4,\n  \"amenities\": [\"WiFi\", \"Piscine\", \"Restaurant\", \"Spa\", \"Salle de sport\", \"Parking\"],\n  \"roomTypes\": [\n    {\n      \"name\": \"Chambre Standard\",\n      \"description\": \"Chambre confortable avec vue jardin, parfaite pour un séjour relaxant\",\n      \"maxOccupancy\": 2,\n      \"basePrice\": 95,\n      \"amenities\": [\"WiFi\", \"Climatisation\", \"TV\", \"Minibar\"],\n      \"size\": \"25 m²\"\n    },\n    {\n      \"name\": \"Chambre Vue Mer\",\n      \"description\": \"Chambre spacieuse avec balcon privé et vue panoramique sur la Méditerranée\",\n      \"maxOccupancy\": 2,\n      \"basePrice\": 135,\n      \"amenities\": [\"WiFi\", \"Climatisation\", \"TV\", \"Balcon\", \"Minibar\", \"Peignoirs\"],\n      \"size\": \"30 m²\"\n    },\n    {\n      \"name\": \"Suite Junior\",\n      \"description\": \"Suite élégante avec salon séparé et vue mer, idéale pour les couples\",\n      \"maxOccupancy\": 3,\n      \"basePrice\": 220,\n      \"amenities\": [\"WiFi\", \"Climatisation\", \"TV\", \"Balcon\", \"Minibar\", \"Peignoirs\", \"Service de chambre\"],\n      \"size\": \"45 m²\"\n    }\n  ],\n  \"policies\": {\n    \"checkIn\": \"15:00\",\n    \"checkOut\": \"11:00\",\n    \"cancellation\": \"Annulation gratuite jusqu'à 24h avant l'arrivée\",\n    \"children\": \"Enfants de moins de 12 ans gratuits\",\n    \"pets\": \"Animaux non autorisés\"\n  }\n}"
+      },
+      "tests": [
+        "pm.test('Hotel listing created', function () {\n    pm.response.to.have.status(201);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.listing).to.have.property('name');\n    pm.environment.set('newHotelId', jsonData.listing._id);\n});"
+      ]
+    },
+    {
+      "_id": "supplier-update-listing",
+      "colId": "travel-agency",
+      "containerId": "supplier",
+      "name": "Update Hotel Listing",
+      "url": "{{baseUrl}}/supplier/listings/{{newHotelId}}",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"description\": \"Hôtel moderne en bord de mer avec toutes les commodités pour un séjour parfait - NOUVEAU: Spa rénové!\",\n  \"amenities\": [\"WiFi\", \"Piscine\", \"Restaurant\", \"Spa\", \"Salle de sport\", \"Parking\", \"Centre de bien-être\"]\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "supplier-get-reservations",
+      "colId": "travel-agency",
+      "containerId": "supplier",
+      "name": "Get My Reservations",
+      "url": "{{baseUrl}}/supplier/reservations",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"}
+      ],
+      "tests": [
+        "pm.test('Supplier reservations retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('reservations');\n});"
+      ]
+    },
+    {
+      "_id": "supplier-get-reservations-filtered",
+      "colId": "travel-agency",
+      "containerId": "supplier",
+      "name": "Get Reservations Filtered",
+      "url": "{{baseUrl}}/supplier/reservations?status=confirmed&startDate=2025-09-01&endDate=2025-10-31",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "get-hotel-inventory",
+      "colId": "travel-agency",
+      "containerId": "inventory",
+      "name": "Get Hotel Inventory",
+      "url": "{{baseUrl}}/inventory/hotel?startDate=2025-10-01&endDate=2025-10-31&hotelId={{hotelId}}",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"}
+      ],
+      "tests": [
+        "pm.test('Hotel inventory retrieved', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('inventory');\n});"
+      ]
+    },
+    {
+      "_id": "update-hotel-inventory-single",
+      "colId": "travel-agency",
+      "containerId": "inventory",
+      "name": "Update Hotel Inventory (Single Date)",
+      "url": "{{baseUrl}}/inventory/hotel",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"updates\": [\n    {\n      \"itemId\": \"{{roomTypeId}}\",\n      \"date\": \"2025-10-15\",\n      \"available\": 12,\n      \"price\": 125.00\n    }\n  ]\n}"
+      },
+      "tests": [
+        "pm.test('Inventory updated', function () {\n    pm.response.to.have.status(200);\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('results');\n});"
+      ]
+    },
+    {
+      "_id": "update-hotel-inventory-bulk",
+      "colId": "travel-agency",
+      "containerId": "inventory",
+      "name": "Update Hotel Inventory (Bulk Range)",
+      "url": "{{baseUrl}}/inventory/hotel",
+      "method": "PATCH",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{hotelSupplierToken}}"},
+        {"name": "Content-Type", "value": "application/json"}
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"updates\": [\n    {\n      \"itemId\": \"{{roomTypeId}}\",\n      \"dateRange\": {\n        \"start\": \"2025-11-01\",\n        \"end\": \"2025-11-30\"\n      },\n      \"available\": 10,\n      \"price\": 110.00,\n      \"restrictions\": {\n        \"minStay\": 2,\n        \"closedToArrival\": false,\n        \"closedToDeparture\": false\n      }\n    }\n  ]\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "get-car-inventory",
+      "colId": "travel-agency",
+      "containerId": "inventory",
+      "name": "Get Car Inventory",
+      "url": "{{baseUrl}}/inventory/car?startDate=2025-10-01&endDate=2025-10-31",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    },
+    {
+      "_id": "get-flight-inventory",
+      "colId": "travel-agency",
+      "containerId": "inventory",
+      "name": "Get Flight Inventory",
+      "url": "{{baseUrl}}/inventory/flight?startDate=2025-10-01&endDate=2025-10-31",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{adminToken}}"}
+      ],
+      "tests": []
+    }
+  ],
+  "environments": [
+    {
+      "name": "Local Development",
+      "data": {
+        "baseUrl": "http://localhost:3000",
+        "accessToken": "",
+        "adminToken": "",
+        "clientToken": "",
+        "agentToken": "",
+        "hotelSupplierToken": "",
+        "holdKey": "",
+        "holdPricing": "",
+        "reservationId": "",
+        "paymentId": "",
+        "hotelId": "",
+        "roomTypeId": "",
+        "carRentalId": "",
+        "carTypeId": "",
+        "airlineId": "",
+        "flightId": "",
+        "packageId": "",
+        "newPackageId": "",
+        "favoriteId": "",
+        "complaintId": "",
+        "pendingUserId": "",
+        "userId": "",
+        "newHotelId": "",
+        "agentId": ""
+      }
+    },
+    {
+      "name": "Production",
+      "data": {
+        "baseUrl": "https://your-production-api.com",
+        "accessToken": "",
+        "adminToken": "",
+        "clientToken": "",
+        "agentToken": "",
+        "hotelSupplierToken": ""
+      }
+    }
+  ]
+}

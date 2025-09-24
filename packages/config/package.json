@@ -1,0 +1,11 @@
+
+{
+  "name": "@travel-agency/config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "zod": "^3.22.4"
+  }
+}
